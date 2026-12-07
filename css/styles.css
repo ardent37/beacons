@@ -24,6 +24,14 @@
   --avatar-ring: rgb(0 0 0 / 0.06);
   --line: rgb(0 0 0 / 0.1);       /* separadores (versión de ordenador) */
 
+  /* Aviso de TikTok / Instagram */
+  --inapp-bg: #f2f2f2;
+  --inapp-ink: #111111;
+  --inapp-accent: #14983a;
+  --arrow-1: #2fd259;
+  --arrow-2: #1fa845;
+  --arrow-3: #157a32;
+
   /* Superficie y forma */
   --radius: 14px;
   --gap: clamp(14px, 4.2vw, 20px);
@@ -49,6 +57,12 @@
     --yt-play: #2e2d2d;
     --avatar-ring: rgb(255 255 255 / 0.1);
     --line: rgb(255 255 255 / 0.12);
+    --inapp-bg: #5c5c5c;
+    --inapp-ink: #ffffff;
+    --inapp-accent: #76ff60;
+    --arrow-1: #75ff60;
+    --arrow-2: #62ca53;
+    --arrow-3: #519445;
     --social-hover: rgb(255 255 255 / 0.08);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 30px -14px rgb(0 0 0 / 0.6);
     --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.25), 0 20px 38px -16px rgb(0 0 0 / 0.7);
@@ -641,8 +655,8 @@ html.sheet-open .page {
   display: block;
   padding: clamp(22px, 7vw, 30px) clamp(20px, 7vw, 32px) clamp(26px, 8vw, 36px);
   border-radius: clamp(20px, 6vw, 26px);
-  background: #5c5c5c;
-  color: #fff;
+  background: var(--inapp-bg);
+  color: var(--inapp-ink);
   box-shadow: var(--shadow);
 }
 
@@ -653,7 +667,7 @@ html.sheet-open .page {
   width: clamp(44px, 13vw, 54px);
   height: auto;
   margin: 0 auto clamp(16px, 5vw, 22px);
-  fill: #fff;
+  fill: currentColor;
 }
 
 .inapp__title {
@@ -688,7 +702,7 @@ html.sheet-open .page {
   width: 1.6em;
   height: 1.6em;
   margin-top: -0.12em;
-  border: 1.5px solid #fff;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
   font-size: 0.95em;
   line-height: 1;
@@ -696,7 +710,7 @@ html.sheet-open .page {
 
 .inapp__steps strong {
   font-weight: 400;
-  color: #76ff60;
+  color: var(--inapp-accent);
 }
 
 /* Los tres puntos dibujados, como el botón real de TikTok */
@@ -730,9 +744,9 @@ html.sheet-open .page {
 
 /* Se iluminan de abajo arriba, en cascada */
 .inapp-arrows path { animation: arrows-chase 1.4s ease-in-out infinite; }
-.inapp-arrows__a1 { fill: #75ff60; animation-delay: 0.4s !important; }
-.inapp-arrows__a2 { fill: #62ca53; animation-delay: 0.2s !important; }
-.inapp-arrows__a3 { fill: #519445; animation-delay: 0s !important; }
+.inapp-arrows__a1 { fill: var(--arrow-1); animation-delay: 0.4s !important; }
+.inapp-arrows__a2 { fill: var(--arrow-2); animation-delay: 0.2s !important; }
+.inapp-arrows__a3 { fill: var(--arrow-3); animation-delay: 0s !important; }
 
 @keyframes arrows-chase {
   0%, 100% { opacity: 0.35; }
