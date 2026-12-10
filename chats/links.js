@@ -2,8 +2,8 @@
    Lo usan la página principal (botón de Telegram) y /chats/ (respaldo). */
 (function () {
   var LINKS = {
-    hispano: 'https://t.me/addlist/YAN-SroiRYVlNWVh', // ES, MX, AR, PE, EC, CO
-    resto:   'https://t.me/addlist/YAN-SroiRYVlNWVh', // cualquier otro país
+    hispano: 'https://t.me/+kDu8PkbXuWgzZDgx', // ES, MX, AR, PE, EC, CO
+    resto:   'https://t.me/+kDu8PkbXuWgzZDgx', // cualquier otro país
   };
   var HISPANO = ['ES', 'MX', 'AR', 'PE', 'EC', 'CO'];
 
