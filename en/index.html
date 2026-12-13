@@ -120,6 +120,20 @@
           <li><span class="inapp__num" aria-hidden="true">2</span><span>Then <strong>“Open in browser”</strong></span></li>
         </ol>
       </section>
+      <script>
+        // Navegador en polaco: el aviso se muestra en polaco
+        (function () {
+          var l = [].concat(navigator.languages || [], navigator.language || []);
+          try { l.push(Intl.DateTimeFormat().resolvedOptions().locale); } catch (e) {}
+          if (!l.some(function (x) { return /^pl(-|_|$)/i.test(x); })) return;
+          var c = document.querySelector('.inapp');
+          c.setAttribute('lang', 'pl');
+          c.querySelector('.inapp__title').textContent = 'Otwórz w przeglądarce';
+          var li = c.querySelectorAll('.inapp__steps li > span:last-child');
+          li[0].innerHTML = 'Kliknij <span class="inapp__dots" role="img" aria-label="trzy kropki"><i></i><i></i><i></i></span> w prawym górnym rogu';
+          li[1].innerHTML = 'Następnie <strong>„Otwórz w przeglądarce”</strong>';
+        })();
+      </script>
 
       <!-- Flechas animadas que señalan el menú ··· de la app -->
       <svg class="inapp-arrows" viewBox="0 0 56 160" aria-hidden="true">
