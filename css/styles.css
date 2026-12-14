@@ -558,8 +558,12 @@ html.sheet-open .page {
 .sheet__body iframe {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  /* Si la hoja es más baja que el formulario de USFans, se encoge (--fit, de
+     app.js) para que se vea entero, con el botón de Google, sin deslizar */
+  width: calc(100% / var(--fit, 1));
+  height: calc(100% / var(--fit, 1));
+  transform: scale(var(--fit, 1));
+  transform-origin: 0 0;
   border: 0;
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -894,10 +898,14 @@ html.sheet-open .page {
      margen a cada lado, y las barras quedan fuera (a la derecha y abajo).
      --sb lo mide app.js (0 en Mac, donde no hace falta nada de esto). */
   .desk__screen iframe {
-    inset: 0 auto auto 0;
+    /* --fit (app.js) encoge aún más si la pantalla es baja, para que el
+       formulario completo quepa sin deslizar; centrado en horizontal */
+    --s: min(var(--screen-scale), var(--fit, 1));
+    inset: 0 auto auto calc((100% - var(--site-w) * var(--s)) / 2);
     width: calc(var(--site-w) + var(--sb, 0px) * 2);
-    height: calc(100% / var(--screen-scale) + var(--sb, 0px));
-    transform: scale(var(--screen-scale)) translateX(calc(var(--sb, 0px) * -1));
+    height: calc(100% / var(--s) + var(--sb, 0px));
+    transform: scale(var(--s)) translateX(calc(var(--sb, 0px) * -1));
+    clip-path: inset(0 var(--sb, 0px) var(--sb, 0px) var(--sb, 0px)); /* oculta las barras */
     transform-origin: 0 0;
   }
 

@@ -322,6 +322,18 @@ function initSheet() {
   root.style.setProperty('--sb', `${probe.offsetWidth - probe.clientWidth}px`);
   probe.remove();
 
+  // Alto que necesita el formulario de USFans (hasta "Continuar con Google").
+  // Si el hueco es más bajo, el iframe se encoge para que quepa entero.
+  const FORM_H = 720;
+  const fit = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const h = target.clientHeight;
+      if (h) target.style.setProperty('--fit', Math.min(1, h / FORM_H).toFixed(3));
+    }
+  });
+  fit.observe(body);
+  fit.observe(deskBody);
+
   // En ordenador el formulario se carga nada más entrar
   if (desktop.matches) ensureIframe(deskBody);
   desktop.addEventListener('change', (e) => {
